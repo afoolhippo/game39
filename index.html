@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>カバ島</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- タイトル画面 -->
+<section id="titleScreen" class="screen active">
+
+  <img
+    src="title.png"
+    alt="カバ島"
+    class="title-image"
+  >
+
+  <div class="rule-box">
+    <p>
+      カバとカメで島づくり対決！
+    </p>
+
+    <p>
+      交互に島を配置して、<br>
+      一番大きな島を作った方の勝ち！
+    </p>
+
+    <p>
+      5×5マスの海を開拓しよう！<br>
+      岩場には島を置けないよ！
+    </p>
+  </div>
+
+  <button
+    id="startBtn"
+    class="start-btn"
+  >
+    ゲームスタート
+  </button>
+
+</section>
+
+<!-- ゲーム画面 -->
+<section id="gameScreen" class="screen">
+
+  <header class="game-header">
+
+    <div class="status-box">
+
+      <div id="turnText">
+        先攻を決めます
+      </div>
+
+      <div id="scoreText">
+        カバ 0 / カメ 0
+      </div>
+
+    </div>
+
+    <button
+      id="backTitleBtn"
+      class="back-btn"
+    >
+      タイトルへ
+    </button>
+
+  </header>
+
+  <div id="message" class="message">
+    サイコロで先攻を決めよう！
+  </div>
+
+  <div id="dicePanel" class="dice-panel hidden">
+    <div class="dice-title">先攻決め！</div>
+
+    <div class="dice-row">
+      <div class="dice-player">
+        <img src="hippo.png" alt="カバ">
+        <span>カバ</span>
+        <strong id="hippoDice">🎲</strong>
+      </div>
+
+      <div class="dice-player">
+        <img src="turtle.png" alt="カメ">
+        <span>カメ</span>
+        <strong id="turtleDice">🎲</strong>
+      </div>
+    </div>
+
+    <div id="diceResult" class="dice-result"></div>
+  </div>
+
+  <div id="board" class="board"></div>
+
+  <div class="legend">
+
+    <div class="legend-item">
+      <img src="hippo.png" alt="">
+      <span>カバ島</span>
+    </div>
+
+    <div class="legend-item">
+      <img src="turtle.png" alt="">
+      <span>カメ島</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 結果画面 -->
+<section id="resultScreen" class="screen">
+
+  <div class="result-card">
+
+    <h2 id="resultTitle">
+      結果
+    </h2>
+
+    <img
+      id="resultImage"
+      class="result-image"
+      src="result_draw.png"
+      alt="ゲーム結果"
+    >
+
+    <div id="rankTitle" class="rank-title"></div>
+
+    <p id="resultScore"></p>
+
+    <p id="resultComment"></p>
+
+    <div id="resultButtons" class="result-buttons hidden">
+
+      <button
+        id="shareButton"
+        class="result-button"
+      >
+        Xでシェア
+      </button>
+
+      <button
+        id="retryButton"
+        class="result-button"
+      >
+        もう1回遊ぶ
+      </button>
+
+      <button
+        id="arcadeButton"
+        class="result-button"
+      >
+        カバゲーセンへ
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<audio
+  id="bgm"
+  src="bgm.mp3"
+  loop
+  preload="auto"
+></audio>
+
+<script src="game.js?v=20260906-1"></script>
+
+</body>
+</html>

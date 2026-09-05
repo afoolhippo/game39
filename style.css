@@ -1,0 +1,515 @@
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,
+body{
+  width:100%;
+  min-height:100%;
+}
+
+body{
+  font-family:'DotGothic16',sans-serif;
+  background:#6bd6ff;
+  color:#1f3555;
+  overflow-x:hidden;
+}
+
+button{
+  font-family:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.screen{
+  display:none;
+  width:100%;
+  max-width:480px;
+  min-height:100vh;
+  margin:0 auto;
+  padding:12px;
+}
+
+.screen.active{
+  display:flex;
+}
+
+/* =====================
+   タイトル画面
+===================== */
+
+#titleScreen{
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  background:linear-gradient(to bottom,#8ee7ff,#b8f6ff);
+}
+
+.title-image{
+  width:100%;
+  max-width:440px;
+  display:block;
+  image-rendering:pixelated;
+}
+
+.rule-box{
+  width:100%;
+  margin-top:12px;
+  background:#fff8cf;
+  border:4px solid #24527a;
+  border-radius:16px;
+  padding:14px 12px;
+  text-align:center;
+  line-height:1.75;
+  box-shadow:4px 4px 0 #24527a;
+}
+
+.rule-box p + p{
+  margin-top:8px;
+}
+
+.start-btn{
+  width:min(92%,360px);
+  min-height:58px;
+  margin-top:16px;
+  border:3px solid #24527a;
+  border-radius:999px;
+  background:#8fd66b;
+  color:#17324a;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:0 4px 0 #24527a;
+}
+
+.start-btn:active{
+  transform:translateY(2px);
+  box-shadow:0 2px 0 #24527a;
+}
+
+/* =====================
+   ゲーム画面
+===================== */
+
+#gameScreen{
+  flex-direction:column;
+  background:linear-gradient(to bottom,#8ee7ff,#d7fff7);
+}
+
+.game-header{
+  display:flex;
+  align-items:stretch;
+  gap:8px;
+  margin-bottom:10px;
+}
+
+.status-box{
+  flex:1;
+  min-width:0;
+  background:white;
+  border:3px solid #24527a;
+  border-radius:12px;
+  text-align:center;
+  padding:8px;
+}
+
+#turnText{
+  font-size:16px;
+}
+
+#scoreText{
+  font-size:14px;
+  margin-top:4px;
+}
+
+.back-btn{
+  flex:0 0 auto;
+  border:none;
+  background:#24527a;
+  color:white;
+  border-radius:12px;
+  padding:8px 10px;
+  cursor:pointer;
+}
+
+.message{
+  background:#24527a;
+  color:white;
+  border-radius:12px;
+  padding:10px;
+  text-align:center;
+  margin-bottom:10px;
+  min-height:44px;
+}
+
+/* =====================
+   先攻決め
+===================== */
+
+.dice-panel{
+  width:min(92vw,380px);
+  margin:0 auto 10px;
+  padding:10px;
+  border:3px solid #24527a;
+  border-radius:14px;
+  background:#fff8cf;
+  text-align:center;
+  transition:
+    opacity .25s ease,
+    transform .25s ease;
+}
+
+.dice-panel.hidden{
+  opacity:0;
+  transform:translateY(-6px);
+  pointer-events:none;
+  position:absolute;
+  left:-9999px;
+}
+
+.dice-title{
+  font-size:16px;
+  margin-bottom:8px;
+}
+
+.dice-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.dice-player{
+  display:grid;
+  grid-template-columns:34px 1fr auto;
+  align-items:center;
+  gap:6px;
+  background:white;
+  border:2px solid #24527a;
+  border-radius:10px;
+  padding:6px 8px;
+}
+
+.dice-player img{
+  width:34px;
+  height:34px;
+  object-fit:contain;
+  image-rendering:pixelated;
+}
+
+.dice-player strong{
+  font-size:24px;
+}
+
+.dice-result{
+  min-height:22px;
+  margin-top:8px;
+  font-size:18px;
+  color:#d93d04;
+}
+
+/* =====================
+   盤面
+===================== */
+
+.board{
+  width:min(92vw,380px);
+  aspect-ratio:1;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:4px;
+  background:#1b6fa8;
+  padding:6px;
+  border-radius:18px;
+  border:4px solid #11496e;
+}
+
+.cell{
+  position:relative;
+  aspect-ratio:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border:2px solid #42b6dc;
+  border-radius:12px;
+  background:#8ee7ff;
+  cursor:pointer;
+  overflow:visible;
+}
+
+.cell:active{
+  transform:scale(.96);
+}
+
+.cell:disabled{
+  cursor:default;
+}
+
+.cell img{
+  width:88%;
+  height:88%;
+  object-fit:contain;
+  image-rendering:pixelated;
+  pointer-events:none;
+}
+
+/* 岩場 */
+
+.cell.rock{
+  background:#6f7d85;
+  border-color:#45525a;
+  cursor:default;
+}
+
+.cell.rock::before{
+  content:"🪨";
+  font-size:24px;
+}
+
+.cell.rock:active{
+  transform:none;
+}
+
+/* 最大島ハイライト */
+
+.cell.hippo-best{
+  outline:4px solid #a64dff;
+  outline-offset:-2px;
+  box-shadow:
+    0 0 12px rgba(166,77,255,.95),
+    inset 0 0 8px rgba(166,77,255,.42);
+  animation:islandGlow .8s infinite;
+  z-index:2;
+}
+
+.cell.turtle-best{
+  outline:4px solid #31d158;
+  outline-offset:-2px;
+  box-shadow:
+    0 0 12px rgba(49,209,88,.95),
+    inset 0 0 8px rgba(49,209,88,.42);
+  animation:islandGlow .8s infinite;
+  z-index:2;
+}
+
+@keyframes islandGlow{
+  0%{ transform:scale(1); }
+  50%{ transform:scale(1.06); }
+  100%{ transform:scale(1); }
+}
+
+/* =====================
+   凡例
+===================== */
+
+.legend{
+  margin-top:14px;
+  display:flex;
+  justify-content:center;
+  gap:14px;
+}
+
+.legend-item{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:white;
+  border:2px solid #24527a;
+  border-radius:999px;
+  padding:6px 12px;
+}
+
+.legend-item img{
+  width:32px;
+  height:32px;
+  image-rendering:pixelated;
+}
+
+/* =====================
+   結果画面
+===================== */
+
+#resultScreen{
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:center;
+  background:linear-gradient(to bottom,#8ee7ff,#d7fff7);
+}
+
+.result-card{
+  width:100%;
+  background:#fff8cf;
+  border:4px solid #24527a;
+  border-radius:18px;
+  padding:16px;
+  text-align:center;
+  box-shadow:5px 5px 0 #24527a;
+}
+
+.result-card h2{
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+.result-image{
+  display:block;
+  width:min(66vw,270px);
+  aspect-ratio:1;
+  margin:0 auto 10px;
+  object-fit:cover;
+  border:3px solid #24527a;
+  border-radius:14px;
+  image-rendering:pixelated;
+}
+
+.rank-title{
+  display:inline-block;
+  margin-bottom:8px;
+  padding:6px 14px;
+  border:3px solid #24527a;
+  border-radius:999px;
+  background:white;
+  font-size:21px;
+}
+
+#resultScore{
+  font-size:18px;
+  line-height:1.6;
+  margin-bottom:8px;
+}
+
+#resultComment{
+  background:white;
+  border-radius:12px;
+  padding:10px;
+  line-height:1.55;
+}
+
+/* 結果ボタン：縦3つ */
+
+.result-buttons{
+  width:min(92%,360px);
+  display:grid;
+  grid-template-columns:1fr;
+  gap:9px;
+  margin:12px auto 0;
+  opacity:1;
+  transform:translateY(0);
+  transition:
+    opacity .35s ease,
+    transform .35s ease;
+}
+
+.result-buttons.hidden{
+  opacity:0;
+  transform:translateY(10px);
+  pointer-events:none;
+}
+
+.result-button{
+  width:100%;
+  min-height:52px;
+  border:3px solid #24527a;
+  border-radius:12px;
+  background:#8fd66b;
+  color:#17324a;
+  font-size:17px;
+  padding:8px 6px;
+  cursor:pointer;
+  box-shadow:0 3px 0 #24527a;
+}
+
+.result-button:active{
+  transform:translateY(2px);
+  box-shadow:0 1px 0 #24527a;
+}
+
+/* =====================
+   小型スマホ
+===================== */
+
+@media (max-height:760px){
+
+  .screen{
+    padding:8px;
+  }
+
+  .title-image{
+    max-width:360px;
+  }
+
+  .rule-box{
+    font-size:14px;
+    line-height:1.55;
+    padding:10px;
+  }
+
+  .start-btn{
+    min-height:50px;
+    margin-top:10px;
+    font-size:18px;
+  }
+
+  .message{
+    padding:8px;
+    min-height:38px;
+  }
+
+  .board{
+    width:min(78vw,315px);
+  }
+
+  .legend{
+    margin-top:8px;
+  }
+
+  .legend-item{
+    padding:4px 9px;
+  }
+
+  .legend-item img{
+    width:24px;
+    height:24px;
+  }
+
+  .result-card{
+    padding:11px;
+  }
+
+  .result-card h2{
+    font-size:24px;
+    margin-bottom:6px;
+  }
+
+  .result-image{
+    width:min(42vh,220px);
+    margin-bottom:6px;
+  }
+
+  .rank-title{
+    font-size:18px;
+    margin-bottom:5px;
+  }
+
+  #resultScore{
+    font-size:16px;
+    margin-bottom:5px;
+  }
+
+  #resultComment{
+    padding:7px;
+    font-size:14px;
+  }
+
+  .result-buttons{
+    gap:6px;
+    margin-top:8px;
+  }
+
+  .result-button{
+    min-height:44px;
+    font-size:15px;
+  }
+}
